@@ -218,3 +218,32 @@ npm start
 - ✅ WhatsApp (личный чат или группу)
 
 Все заявки также сохраняются в базе данных SQLite.
+
+
+---
+
+## 🔄 Миграция с Whapi.cloud (актуально)
+
+Модуль `whatsapp.js` больше не использует Whapi.cloud. Вся отправка идёт через Green-API:
+
+- Текст: `POST https://api.green-api.com/waInstance{idInstance}/sendMessage/{apiTokenInstance}` с телом `{"chatId": "992XXXXXXXXX@c.us", "message": "..."}`
+- Файлы (Excel-отчёты): `POST https://media.green-api.com/waInstance{idInstance}/sendFileByUpload/{apiTokenInstance}` (multipart form-data: chatId, file, fileName, caption)
+
+Переменные окружения в `.env`:
+
+```env
+GREEN_API_INSTANCE_ID=ваш_instance_id
+GREEN_API_TOKEN=ваш_api_token_instance
+
+# Необязательно — отдельные инстансы для личных номеров и групп:
+# GREEN_API_INSTANCE_ID_PERSONAL / GREEN_API_TOKEN_PERSONAL
+# GREEN_API_INSTANCE_ID_GROUP / GREEN_API_TOKEN_GROUP
+```
+
+Приоритет учётных данных при отправке заявки:
+
+1. Инстанс склада, заданный командой `/setgreenapi`
+2. `GREEN_API_INSTANCE_ID_PERSONAL` (для личных номеров) или `GREEN_API_INSTANCE_ID_GROUP` (для групп)
+3. Общий `GREEN_API_INSTANCE_ID` / `GREEN_API_TOKEN`
+
+Старые переменные `WHAPI_URL` / `WHAPI_TOKEN` больше не используются и оставлены закомментированными.

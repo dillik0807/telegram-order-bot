@@ -629,7 +629,8 @@ bot.command('debug_cash', async (ctx) => {
   ctx.reply(checks.join('\n'));
 });
 
-
+// Выдача клиенту доступа к кассе
+bot.command('grant_cash', async (ctx) => {
   const userId = ctx.from.id;
   if (!admin.isAdmin(userId)) return;
 
